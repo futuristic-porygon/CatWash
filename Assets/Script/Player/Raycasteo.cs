@@ -16,14 +16,17 @@ public class Raycasteo : MonoBehaviour
     [SerializeField] private Transform shooter;
     [SerializeField] private float bolaVelo;
 
-    [Header("MuniciÃ³n")]
+    [Header("Munición")]
     public int maxAmmo = 10;
     private int currentAmmo;
     private bool sinMunicion = false;
     public WeaponType tipoArma;
 
+    // Intervalo entre disparos: cada tipo mantiene un ritmo propio.
+    private float siguienteDisparo;
+
     [Header("UI")]
-    [SerializeField] private Image ammoFill; // ðŸ‘‰ barra de agua interna
+    [SerializeField] private Image ammoFill; // Barra de agua interna
 
     AudioManager audioManager;
 
@@ -51,9 +54,10 @@ public class Raycasteo : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.GameplayInputBlocked) return;
         if (sinMunicion) return;
 
-        // Clic derecho â†’ Raycast (empujar)
+        // Raycast de empuje con clic derecho
         if (Input.GetMouseButtonDown(1))
         {
             Physics.Raycast(shootPoint.position, transform.forward, out hit, 100);
@@ -74,13 +78,15 @@ public class Raycasteo : MonoBehaviour
             }
         }
 
-        // Clic izquierdo â†’ Disparar
-        if (Input.GetMouseButtonDown(0))
+        // Mantener el clic permite disparar de forma continua respetando la cadencia.
+        if (Input.GetMouseButton(0) && Time.time >= siguienteDisparo)
         {
             if (currentAmmo > 0)
             {
                 Transform clone = Instantiate(Bala, shooter.position, shooter.rotation);
                 clone.GetComponent<Rigidbody>().AddForce(transform.forward * bolaVelo);
+
+                siguienteDisparo = Time.time + ObtenerIntervaloDisparo();
 
                 audioManager.PlaySFX(audioManager.weapon);
 
@@ -90,13 +96,28 @@ public class Raycasteo : MonoBehaviour
                 if (currentAmmo <= 0)
                 {
                     sinMunicion = true;
-                    //Debug.Log("Sin municiÃ³n. DirÃ­gete a una estaciÃ³n de recarga.");
+                    //Debug.Log("Sin munición. Dirígete a una estación de recarga.");
                 }
             }
             else
             {
-                //Debug.Log("No puedes disparar. Necesitas recargar en una estaciÃ³n.");
+                //Debug.Log("No puedes disparar. Necesitas recargar en una estación.");
             }
+        }
+    }
+
+    private float ObtenerIntervaloDisparo()
+    {
+        switch (tipoArma)
+        {
+            case WeaponType.Pistola:
+                return 0.45f;
+            case WeaponType.Rifle:
+                return 0.12f;
+            case WeaponType.Escopeta:
+                return 0.8f;
+            default:
+                return 0.45f;
         }
     }
 
@@ -116,6 +137,6 @@ public class Raycasteo : MonoBehaviour
         if (ammoFill != null)
             ammoFill.fillAmount = 1f;
 
-        //Debug.Log("MuniciÃ³n restaurada desde estaciÃ³n de recarga.");
+        //Debug.Log("Munición restaurada desde estación de recarga.");
     }
 }

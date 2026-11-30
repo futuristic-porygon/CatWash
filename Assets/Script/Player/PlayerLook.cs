@@ -19,7 +19,7 @@ public class PlayerLook : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!PlayerMove.dialogue)
+        if (!PlayerMove.dialogue && !PauseMenu.GameplayInputBlocked)
         {
             float mouseX = Input.GetAxis("Mouse X") * mouseSensitivityX * Time.deltaTime;
             float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivityY * Time.deltaTime;

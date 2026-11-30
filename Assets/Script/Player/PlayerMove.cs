@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -56,7 +56,7 @@ public class PlayerMove : MonoBehaviour
 
     private void Update()
     {
-        if (dialogue) return; // Bloquea movimiento durante diálogos
+        if (dialogue || PauseMenu.GameplayInputBlocked) return; // Bloquea movimiento durante diálogos
 
         bool puedeCorrer = GameManager.Instance != null && GameManager.Instance.patinesDesbloqueados;
         bool estaCorriendo = puedeCorrer && Input.GetKey(KeyCode.LeftShift);
