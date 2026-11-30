@@ -16,7 +16,7 @@ public class Raycasteo : MonoBehaviour
     [SerializeField] private Transform shooter;
     [SerializeField] private float bolaVelo;
 
-    [Header("Munición")]
+    [Header("Munici�n")]
     public int maxAmmo = 10;
     private int currentAmmo;
     private bool sinMunicion = false;
@@ -26,7 +26,7 @@ public class Raycasteo : MonoBehaviour
     private float siguienteDisparo;
 
     [Header("UI")]
-    [SerializeField] private Image ammoFill; // 👉 barra de agua interna
+    [SerializeField] private Image ammoFill; // Barra de agua interna
 
     AudioManager audioManager;
 
@@ -54,9 +54,10 @@ public class Raycasteo : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.GameplayInputBlocked) return;
         if (sinMunicion) return;
 
-        // Clic derecho → Raycast (empujar)
+        // Raycast de empuje con clic derecho
         if (Input.GetMouseButtonDown(1))
         {
             Physics.Raycast(shootPoint.position, transform.forward, out hit, 100);
@@ -95,12 +96,12 @@ public class Raycasteo : MonoBehaviour
                 if (currentAmmo <= 0)
                 {
                     sinMunicion = true;
-                    //Debug.Log("Sin munición. Dirígete a una estación de recarga.");
+                    //Debug.Log("Sin munici�n. Dir�gete a una estaci�n de recarga.");
                 }
             }
             else
             {
-                //Debug.Log("No puedes disparar. Necesitas recargar en una estación.");
+                //Debug.Log("No puedes disparar. Necesitas recargar en una estaci�n.");
             }
         }
     }
@@ -136,7 +137,6 @@ public class Raycasteo : MonoBehaviour
         if (ammoFill != null)
             ammoFill.fillAmount = 1f;
 
-        //Debug.Log("Munición restaurada desde estación de recarga.");
+        //Debug.Log("Munici�n restaurada desde estaci�n de recarga.");
     }
 }
-

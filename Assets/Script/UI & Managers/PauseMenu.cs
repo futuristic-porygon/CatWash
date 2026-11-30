@@ -5,6 +5,7 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject pauseMenu;
     public static bool isPaused;
+    public static bool GameplayInputBlocked => isPaused || Settings.isPaused || Time.timeScale == 0f;
 
     private void Awake()
     {

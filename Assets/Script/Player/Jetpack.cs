@@ -2,7 +2,7 @@
 
 public class Jetpack : MonoBehaviour
 {
-    [Header("Configuración del Jetpack")]
+    [Header("Configuraci�n del Jetpack")]
     public float jetpackForce = 5f;
     public float heightLimit = 11.5f;
 
@@ -33,12 +33,18 @@ public class Jetpack : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.GameplayInputBlocked)
+        {
+            isHoldingSpace = false;
+            StopJetpackSound();
+            return;
+        }
         // Input jetpack
         if (Input.GetKeyDown(KeyCode.Space))
         {
             isHoldingSpace = true;
 
-            // ⏯️ Iniciar sonido loop solo una vez
+            // Iniciar sonido loop solo una vez
             if (jetpackUnlocked && !jetpackSoundPlaying)
             {
                 AudioManager.Instance.loopSource.clip = AudioManager.Instance.Jetpack;
@@ -51,12 +57,8 @@ public class Jetpack : MonoBehaviour
         {
             isHoldingSpace = false;
 
-            // ⏹️ Detener sonido cuando se suelta
-            if (jetpackSoundPlaying)
-            {
-                AudioManager.Instance.loopSource.Stop();
-                jetpackSoundPlaying = false;
-            }
+            // Detener sonido cuando se suelta
+            StopJetpackSound();
         }
 
         // Recargar combustible
@@ -72,6 +74,14 @@ public class Jetpack : MonoBehaviour
             }
         }
         else fuelRefillTimer = 0f;
+    }
+
+    private void StopJetpackSound()
+    {
+        if (!jetpackSoundPlaying) return;
+
+        AudioManager.Instance.loopSource.Stop();
+        jetpackSoundPlaying = false;
     }
 
     private void FixedUpdate()

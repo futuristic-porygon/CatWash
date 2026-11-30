@@ -25,6 +25,7 @@ public class WeaponSwitcher : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.GameplayInputBlocked) return;
         int previousSelectedWeapon = selectedWeapon;
 
         if (Input.GetAxis("Mouse ScrollWheel") > 0f)
