@@ -16,7 +16,7 @@ public class Raycasteo : MonoBehaviour
     [SerializeField] private Transform shooter;
     [SerializeField] private float bolaVelo;
 
-    [Header("Munición")]
+    [Header("Municiï¿½n")]
     public int maxAmmo = 10;
     private int currentAmmo;
     private bool sinMunicion = false;
@@ -96,12 +96,12 @@ public class Raycasteo : MonoBehaviour
                 if (currentAmmo <= 0)
                 {
                     sinMunicion = true;
-                    //Debug.Log("Sin munición. Dirígete a una estación de recarga.");
+                    //Debug.Log("Sin municiï¿½n. Dirï¿½gete a una estaciï¿½n de recarga.");
                 }
             }
             else
             {
-                //Debug.Log("No puedes disparar. Necesitas recargar en una estación.");
+                //Debug.Log("No puedes disparar. Necesitas recargar en una estaciï¿½n.");
             }
         }
     }
@@ -137,6 +137,6 @@ public class Raycasteo : MonoBehaviour
         if (ammoFill != null)
             ammoFill.fillAmount = 1f;
 
-        //Debug.Log("Munición restaurada desde estación de recarga.");
+        //Debug.Log("Municiï¿½n restaurada desde estaciï¿½n de recarga.");
     }
 }
