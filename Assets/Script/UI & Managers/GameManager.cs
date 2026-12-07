@@ -39,10 +39,8 @@ public class GameManager : MonoBehaviour
 
     public int limiteGatosLogro = 10;
     public GameObject canvasLogros;
-    public TextMeshProUGUI textoLogros;
     public bool logroDesbloqueado = false;
     public bool canvasVisible = false;
-    public string mensajeDefault;
 
     [Header("Logro Jetpack")]
     public Animator jetpackPopupAnimator;
@@ -234,22 +232,12 @@ public class GameManager : MonoBehaviour
 
         logroDesbloqueado = true;
 
-        ActualizarTextoLogros();
-
         if (canvasLogros != null)
         {
             canvasLogros.SetActive(true);
             canvasVisible = true;
 
             Invoke("OcultarCanvasLogros", 5f);
-        }
-    }
-
-    public void ActualizarTextoLogros()
-    {
-        if (textoLogros != null && logroDesbloqueado)
-        {
-            textoLogros.text = mensajeDefault;
         }
     }
 
@@ -271,7 +259,6 @@ public class GameManager : MonoBehaviour
 
         if (!canvasVisible && canvasLogros != null)
         {
-            textoLogros.text = "Jetpack Unlocked!";
             canvasLogros.SetActive(true);
             canvasVisible = true;
         }
@@ -297,7 +284,6 @@ public class GameManager : MonoBehaviour
 
         if (canvasLogros != null)
         {
-            textoLogros.text = "Roller Skates Unlocked!";
             canvasLogros.SetActive(true);
             canvasVisible = true;
 

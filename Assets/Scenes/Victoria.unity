@@ -35610,10 +35610,8 @@ MonoBehaviour:
   tiempoTotal: 1200
   limiteGatosLogro: 10
   canvasLogros: {fileID: 0}
-  textoLogros: {fileID: 0}
   logroDesbloqueado: 0
   canvasVisible: 0
-  mensajeDefault: Desbloqueaste una mejora yay
   jetpackPopupAnimator: {fileID: 0}
   gatosParaJetpack: 10
   jetpackDesbloqueado: 0
