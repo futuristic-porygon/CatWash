@@ -11,16 +11,7 @@ public class VolumeSettings : MonoBehaviour
 
     private void Start()
     {
-        if (PlayerPrefs.HasKey("Music"))
-        {
-            LoadVolume();
-        }
-        else
-        {
-            SetMusicVolume();
-            SetSFXVolume();
-        }
-        
+        LoadVolume();
     }
     public void SetMusicVolume()
     {
@@ -37,10 +28,23 @@ public class VolumeSettings : MonoBehaviour
 
     private void LoadVolume()
     {
-        musicSlider.value = PlayerPrefs.GetFloat("Music");
-        SFXSlider.value = PlayerPrefs.GetFloat("SFX");
+        musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("MusicVolume", musicSlider.value));
+        SFXSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("SFXVolume", SFXSlider.value));
 
         SetMusicVolume();
         SetSFXVolume();
+    }
+
+    private void OnDisable()
+    {
+        PlayerPrefs.Save();
+    }
+
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        if (pauseStatus)
+        {
+            PlayerPrefs.Save();
+        }
     }
 }
